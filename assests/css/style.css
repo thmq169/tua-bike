@@ -1,0 +1,522 @@
+/* Header */
+.header{
+    height:var(--header-height);
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    background-color: transparent;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 var(--header-padding);
+    z-index:999;
+    transition:all 0.3s ease;
+}
+
+.header.shrink{
+    height: 60px;
+    background-color:var(--second-color);
+}
+
+.header-menu-wrapper{
+    display: flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.header-menu{
+    display: flex;
+    align-items:center;
+}
+
+.header-menu-links{
+    text-transform: capitalize;
+    color:var(--txt-color);
+    font-size:1.5rem;
+}
+
+.header-menu-links.active{
+    color:var(--txt-white);
+}
+
+.header-menu-items ~ li{
+    margin-left:85px;
+}
+
+.header-menu-links:hover,.menu-user-link:hover{
+    color: var(--txt-white);
+}
+
+.menu-user-list{
+    display: flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.menu-user-link{
+    display: flex;
+    align-items:center;
+}
+
+.menu-user-list > li > a > i{
+    font-size:1.5rem;
+}
+
+.menu-user-items ~ li{
+    margin-left:20px;
+}
+
+.hero-slide{
+    padding-top: var(--header-height);
+    position: relative;
+}
+
+.slide-container{
+    height:100%;
+    position: relative;
+}
+
+.slide{
+    display: flex;
+    height:0;
+    overflow: hidden;
+}
+
+.slide.active{
+    height:100%;
+}
+
+.slide-img{
+    width:58%;
+    padding-top: 70px;
+    padding-right: 60px;
+    z-index: 1;
+}
+
+.slide-img img{
+    width: 100%;
+    transform: rotate(-70deg);
+    opacity: 0;
+    transform-origin: bottom;
+    transition: transform 0.8s cubic-bezier(0.180, 0.9, 0.35, 1.175),opacity 0.7s ease;
+}
+
+.slide.active .slide-img img{
+    transform: rotate(0);
+    opacity: 1;
+}
+
+.slide-txt{
+    width:42%;
+    padding-left: 60px;
+}
+
+.slide-title{
+    width: max-content;
+}
+
+.slide-title > h3{
+    font-size: 10.5rem;
+    font-family: BerlinSansFBDemiBold; 
+    color:var(--txt-white);
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke-width: 4px;
+    -ms-text-fill-color: transparent;
+    -ms-text-stroke-width: 4px;
+    text-transform: capitalize;
+    transform: translateX(-200px);
+    transition: transform 0.5s ease 0s;
+}
+
+.slide.active .slide-title > h3{
+    transform: translateX(0);
+}
+
+.slide-description,.slide-btn{
+    margin-top:80px;
+}
+
+.slide-description{
+    font-size:1.2rem;
+    transition-delay: 0.3s;
+}
+
+.slide-btn > a{
+    font-size:1.9rem;
+    font-weight: 700;
+    text-transform:uppercase;
+    color:var(--main-color);
+    background-color:var(--txt-white);
+    padding:10px 50px;
+    transition: transform 0.3s ease ;
+}
+
+.slide-description > p, .slide-btn{
+    transform: translateY(100px);
+    opacity: 0;
+    transition: transform 0.5s ease 0s, opacity 0.5s ease 0s;
+}
+
+.slide.active .slide-description > p, .slide.active .slide-btn{
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.slide-btn{
+    transition-delay: 0.4s;
+}
+
+.slide-btn > a:hover{
+    transform: translateY(-10px);  
+}
+
+.slide-sub-title{
+    position:absolute;
+    font-family: BerlinSansFBDemiBold;
+    font-size:9rem;
+    top:120px;
+    right:-95px;
+    transform: rotate(-90deg);
+    z-index: -1;
+    color:var(--second-color);
+    text-transform:uppercase;
+}
+
+.slide-control-wrapper{
+    position:absolute;
+    left:50%;
+    transform: translate(-50%,-10px);
+    z-index:100;
+}
+
+.slide-control{
+    display: flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.slide-control > li{
+    font-size:1.5rem;
+    display: flex;
+    align-items:center;
+    cursor: pointer;
+}
+
+.slide-control > li ~ li{
+    margin-left:20px;
+}
+
+.slide-control > li.active{
+    transform: scale(1.3);
+    color:var(--txt-white);
+}
+
+.slide-control > li:hover{
+    color: var(--txt-white);
+}
+
+.section {
+    margin-top: 10rem;
+    position: relative;
+}
+
+.section-title {
+    text-align: center;
+    font-family: BerlinSansFBDemiBold;
+    position: relative;
+    text-transform: uppercase;
+}
+
+.section-main-title{
+    font-size: 2.5rem;
+}
+
+.section-sub-title{
+    position:absolute;
+    font-size:3.5rem;
+    top:-35px;
+    left:27%;
+    color:var(--second-color);
+    z-index: -1;
+}
+
+.section-content{
+    padding:2.8rem 0;
+}
+
+.category{
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.category-img{
+    height: 600px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1; 
+}
+
+.category-img img{
+    height:100%;
+    transition: transform 0.6s ease;
+}
+
+.category-img:hover img{
+    transform: scale(1.3);
+}
+
+.category-title{
+    position: absolute;
+    text-transform: capitalize;
+    font-size: 3rem;
+    font-weight: 700;
+    z-index: 100;
+    bottom: 22px;
+    left: 50%;
+    transform:translateX(-50%);
+}
+
+.product{
+    margin-bottom:2rem;
+    padding: 15px 20px;
+    transition: all 0.3s ease;
+}
+
+.product,.product-card{
+    display: flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.main-product{
+    display: flex !important;
+    justify-content:center;
+    align-items:center;
+}
+
+.product-img img{
+    width: 100%;
+}
+
+.product-title{
+    text-transform: uppercase;
+    font-size:2.5rem;
+}
+
+.product-price{
+    font-size:1.5rem;
+    margin-bottom:10px;
+    margin-top: 8px;
+}
+
+.product-btn{
+    text-transform: uppercase;
+    background-color:var(--second-color);
+    color: var(--txt-white);
+    padding:10px 20px;
+    outline:none;
+    border: none;
+    font-weight:600;
+    cursor: pointer;
+    transition:all 0.3s ease;
+}
+
+.other-product .product-title{
+    font-size:1.5rem;
+}
+
+.other-product .product-price{
+    font-size:1.2rem;
+}
+
+.product:hover{
+    background-color:var(--bg-black);
+}
+
+.btn{
+    position: absolute;
+    top: 50%;
+    right: 10rem;
+    font-family: BerlinSansFBDemiBold;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+}
+
+.btn:hover,.latest-card-btn:hover,.product-btn:hover{
+    background-color:var(--txt-white);
+    color:var(--main-color);
+}
+
+.section-grid{
+    position: relative;
+}
+
+.section-special{
+    margin-top:0;
+    padding:2rem 0;
+    background-color:var(--bg-black);
+    color: var(--txt-white);
+}
+
+.section-special .section-main-title{
+    font-size:3rem;
+}
+
+.section-special .section-sub-title{
+    position:unset;
+    font-size: 6.5rem;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke-width: 2px;
+    color:var(--txt-color);
+}
+
+.section-special .btn{
+    position:unset;
+    transform:unset;
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.section-special .section-title{
+    text-align: right;
+}
+
+.section-special .special-price{
+    font-size:2rem;
+}
+
+.special-img{
+    position: absolute;
+    width: 50%;
+    bottom: -220px;
+    left: 2rem;
+}
+
+.section-popular{
+    padding-top: 10rem;
+}
+
+.latest-card{
+    padding: 1rem;
+}
+
+.latest-card-img{
+    overflow: hidden;
+}
+
+.latest-card-img img{
+    display:block;
+    width: 100%;
+    object-fit: cover;
+    transition:transform 0.3s ease-out;
+}
+
+.latest-card-img:hover img{
+    transform: scale(1.3);
+}
+
+.latest-card-title{
+    text-transform: capitalize;
+    color:var(--txt-white);
+    font-size: 1.3rem;
+}
+
+.latest-card-img,.latest-card-title,.latest-card-description{
+    margin-bottom:12px;
+}
+
+.latest-card-btn{
+    transition:all 0.3s ease;
+}
+
+.footer{
+    padding: 4rem 0 3rem 0;
+    background-color:var(--second-color);
+}
+
+.footer-description{
+    margin: 20px 0;
+}
+
+.footer-social{
+    display:flex;
+    align-items:center;
+}
+
+.footer-social li ~ li{
+    margin-left:15px;
+}
+
+.footer-social li a i{
+    font-size:1.5rem;
+    transition:all 0.3s ease;
+}
+
+.footer-social li:hover a i{
+    color: var(--txt-white);
+}
+
+.footer-menu{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.footer-menu-links{
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.footer-menu-links:hover{
+    color: var(--txt-white);
+}
+
+.footer-contact-title{
+    text-transform: uppercase;
+    color: var(--txt-white);
+    font-size: 1.2rem;
+    font-weight:600;
+}
+
+.footer-submit-form input{
+    height:100%;
+    padding:10px 15px;
+    outline:none;
+    border: none;
+}
+
+.to-right{
+    transform:translateX(-200px);
+}
+
+.to-left{
+    transform:translateX(200px);
+}
+
+.to-left,.to-right,.to-top{
+    opacity: 0;
+    transition: all 1.5s ease;
+}
+
+.to-left.show,.to-right.show{
+    transform:translateX(0);
+    opacity:1;
+}
+
+.to-top{
+    transform: translateY(200px);
+}
+
+.to-top.show{
+    transform: translateY(0);
+    opacity:1;
+}
+
